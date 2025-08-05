@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusBuilder - Grow your focus. Build your world</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-building me-2"></i>FocusBuilder
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#dashboard" data-section="dashboard">
+                            <i class="fas fa-home me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#focus-timer" data-section="focus-timer">
+                            <i class="fas fa-clock me-1"></i>Focus Timer
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#office-builder" data-section="office-builder">
+                            <i class="fas fa-building me-1"></i>Office Builder
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#team-mode" data-section="team-mode">
+                            <i class="fas fa-users me-1"></i>Team Mode
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#goal-tree" data-section="goal-tree">
+                            <i class="fas fa-tree me-1"></i>Goal Tree
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#analytics" data-section="analytics">
+                            <i class="fas fa-chart-bar me-1"></i>Analytics
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#marketplace" data-section="marketplace">
+                            <i class="fas fa-store me-1"></i>Marketplace
+                        </a>
+                    </li>
+                </ul>
+                <div class="navbar-nav">
+                    <div class="nav-item d-flex align-items-center me-3">
+                        <i class="fas fa-coins text-warning me-1"></i>
+                        <span class="text-white" id="focus-coins">0</span>
+                    </div>
+                    <div class="nav-item d-flex align-items-center">
+                        <i class="fas fa-fire text-danger me-1"></i>
+                        <span class="text-white" id="focus-streak">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="container">
+                <div class="hero-section text-center py-5">
+                    <h1 class="display-4 fw-bold text-gradient">Grow your focus. Build your world</h1>
+                    <p class="lead mb-4">Help employees stay focused, avoid distractions, and feel rewarded while working.</p>
+                    <button class="btn btn-primary btn-lg start-focus-btn" data-bs-toggle="modal" data-bs-target="#startFocusModal">
+                        <i class="fas fa-play me-2"></i>Start Focus Session
+                    </button>
+                </div>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-primary">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h3 id="total-focus-time">0h 0m</h3>
+                            <p class="text-muted">Total Focus Time</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-success">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <h3 id="completed-sessions">0</h3>
+                            <p class="text-muted">Completed Sessions</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-warning">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <h3 id="office-items">0</h3>
+                            <p class="text-muted">Office Items Built</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-info">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <h3 id="badges-earned">0</h3>
+                            <p class="text-muted">Badges Earned</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-calendar-day me-2"></i>Today's Progress</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="progress-circle-container">
+                                    <div class="progress-circle" data-percentage="0">
+                                        <div class="progress-circle-inner">
+                                            <span class="progress-percentage">0%</span>
+                                            <small>Daily Goal</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="daily-challenges mt-4">
+                                    <h6>Daily Challenges</h6>
+                                    <div class="challenge-item">
+                                        <i class="fas fa-clock text-primary me-2"></i>
+                                        <span>Focus for 3 hours before lunch</span>
+                                        <span class="badge bg-secondary ms-auto">0/3</span>
+                                    </div>
+                                    <div class="challenge-item">
+                                        <i class="fas fa-mobile-alt text-danger me-2"></i>
+                                        <span>No social media for 1 day</span>
+                                        <span class="badge bg-warning ms-auto">In Progress</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-lightbulb me-2"></i>Daily Motivation</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="motivation-card">
+                                    <i class="fas fa-quote-left text-primary"></i>
+                                    <p class="motivation-text">"The secret of getting ahead is getting started."</p>
+                                    <small class="text-muted">- Mark Twain</small>
+                                </div>
+                                <div class="wellness-corner mt-4">
+                                    <h6>Quick Wellness Break</h6>
+                                    <button class="btn btn-outline-primary btn-sm me-2 wellness-btn" data-exercise="breathing">
+                                        <i class="fas fa-lungs me-1"></i>Deep Breathing
+                                    </button>
+                                    <button class="btn btn-outline-success btn-sm wellness-btn" data-exercise="stretch">
+                                        <i class="fas fa-running me-1"></i>Quick Stretch
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Focus Timer Section -->
+        <section id="focus-timer" class="content-section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="timer-container">
+                            <div class="timer-header text-center mb-4">
+                                <h2>Focus Timer</h2>
+                                <p class="text-muted">Stay focused and build your virtual world</p>
+                            </div>
+                            
+                            <div class="timer-circle-container">
+                                <div class="timer-circle">
+                                    <div class="timer-inner">
+                                        <div class="timer-display">
+                                            <span id="timer-minutes">25</span>:<span id="timer-seconds">00</span>
+                                        </div>
+                                        <div class="timer-label" id="timer-label">Focus Time</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="timer-controls text-center mt-4">
+                                <button class="btn btn-primary btn-lg me-3" id="start-timer">
+                                    <i class="fas fa-play"></i> Start
+                                </button>
+                                <button class="btn btn-secondary btn-lg me-3" id="pause-timer" disabled>
+                                    <i class="fas fa-pause"></i> Pause
+                                </button>
+                                <button class="btn btn-outline-danger btn-lg" id="reset-timer">
+                                    <i class="fas fa-stop"></i> Reset
+                                </button>
+                            </div>
+
+                            <div class="current-task mt-4">
+                                <h5>Current Task</h5>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="current-task-input" placeholder="What are you working on?">
+                                    <button class="btn btn-outline-primary" id="set-task">Set Task</button>
+                                </div>
+                                <div id="current-task-display" class="mt-2"></div>
+                            </div>
+
+                            <div class="session-stats mt-4">
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <div class="stat-item">
+                                            <h4 id="session-count">0</h4>
+                                            <small>Sessions Today</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="stat-item">
+                                            <h4 id="focus-time-today">0m</h4>
+                                            <small>Focus Time</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="stat-item">
+                                            <h4 id="break-count">0</h4>
+                                            <small>Breaks Taken</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Office Builder Section -->
+        <section id="office-builder" class="content-section">
+            <div class="container-fluid">
+                <div class="office-builder-header text-center mb-4">
+                    <h2>Your Virtual Office</h2>
+                    <p class="text-muted">Every focus session builds your dream workspace</p>
+                </div>
+                
+                <div class="office-grid" id="office-grid">
+                    <!-- Office items will be dynamically added here -->
+                </div>
+                
+                <div class="office-inventory mt-4">
+                    <h5>Available Items</h5>
+                    <div class="row" id="office-inventory">
+                        <!-- Inventory items will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Mode Section -->
+        <section id="team-mode" class="content-section">
+            <div class="container">
+                <div class="team-header text-center mb-4">
+                    <h2>Team Focus Mode</h2>
+                    <p class="text-muted">Focus together, achieve together</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Active Team Rooms</h5>
+                                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#createRoomModal">
+                                    <i class="fas fa-plus me-1"></i>Create Room
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div id="team-rooms"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Goal Wall</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="goal-wall"></div>
+                                <button class="btn btn-outline-primary btn-sm mt-3" data-bs-toggle="modal" data-bs-target="#addGoalModal">
+                                    <i class="fas fa-plus me-1"></i>Add Goal
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Team Stats</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="team-stat-item">
+                                    <i class="fas fa-users text-primary"></i>
+                                    <span>Active Members: <strong id="active-members">0</strong></span>
+                                </div>
+                                <div class="team-stat-item">
+                                    <i class="fas fa-clock text-success"></i>
+                                    <span>Team Focus Time: <strong id="team-focus-time">0h</strong></span>
+                                </div>
+                                <div class="team-stat-item">
+                                    <i class="fas fa-trophy text-warning"></i>
+                                    <span>Goals Completed: <strong id="team-goals">0</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Goal Tree Section -->
+        <section id="goal-tree" class="content-section">
+            <div class="container-fluid">
+                <div class="goal-tree-header text-center mb-4">
+                    <h2>Goal Tree Room</h2>
+                    <p class="text-muted">Plant your goals, watch them grow with focus</p>
+                </div>
+                
+                <div class="tree-garden" id="tree-garden">
+                    <!-- Trees will be dynamically added here -->
+                </div>
+                
+                <div class="tree-controls text-center mt-4">
+                    <button class="btn btn-success btn-lg" data-bs-toggle="modal" data-bs-target="#plantTreeModal">
+                        <i class="fas fa-seedling me-2"></i>Plant New Goal Tree
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="content-section">
+            <div class="container">
+                <div class="analytics-header text-center mb-4">
+                    <h2>Focus Analytics</h2>
+                    <p class="text-muted">Track your productivity journey</p>
+                </div>
+                
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Focus Time Trends</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="focus-chart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Productivity Insights</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="insight-item">
+                                    <h6>Best Focus Time</h6>
+                                    <p class="text-muted">10:00 AM - 12:00 PM</p>
+                                </div>
+                                <div class="insight-item">
+                                    <h6>Average Session</h6>
+                                    <p class="text-muted">23 minutes</p>
+                                </div>
+                                <div class="insight-item">
+                                    <h6>Weekly Goal</h6>
+                                    <div class="progress">
+                                        <div class="progress-bar" role="progressbar" style="width: 65%">65%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Mood Tracker</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mood-scale">
+                                    <button class="mood-btn" data-mood="1">😫</button>
+                                    <button class="mood-btn" data-mood="2">😕</button>
+                                    <button class="mood-btn" data-mood="3">😐</button>
+                                    <button class="mood-btn" data-mood="4">😊</button>
+                                    <button class="mood-btn" data-mood="5">😄</button>
+                                </div>
+                                <p class="text-center mt-2">How are you feeling today?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketplace Section -->
+        <section id="marketplace" class="content-section">
+            <div class="container">
+                <div class="marketplace-header text-center mb-4">
+                    <h2>Focus Coins Marketplace</h2>
+                    <p class="text-muted">Customize your workspace with earned coins</p>
+                    <div class="current-coins">
+                        <i class="fas fa-coins text-warning"></i>
+                        <span class="h4 ms-2" id="marketplace-coins">0</span> Focus Coins
+                    </div>
+                </div>
+                
+                <div class="marketplace-categories mb-4">
+                    <button class="btn btn-outline-primary active marketplace-category" data-category="office">
+                        <i class="fas fa-building me-1"></i>Office Items
+                    </button>
+                    <button class="btn btn-outline-success marketplace-category" data-category="trees">
+                        <i class="fas fa-tree me-1"></i>Tree Themes
+                    </button>
+                    <button class="btn btn-outline-warning marketplace-category" data-category="backgrounds">
+                        <i class="fas fa-image me-1"></i>Backgrounds
+                    </button>
+                    <button class="btn btn-outline-info marketplace-category" data-category="badges">
+                        <i class="fas fa-medal me-1"></i>Special Badges
+                    </button>
+                </div>
+                
+                <div class="marketplace-items" id="marketplace-items">
+                    <!-- Items will be populated here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Start Focus Modal -->
+    <div class="modal fade" id="startFocusModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Start Focus Session</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">What will you work on?</label>
+                        <input type="text" class="form-control" id="modal-task-input" placeholder="Enter your task">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Session Duration</label>
+                        <select class="form-select" id="session-duration">
+                            <option value="25">25 minutes (Pomodoro)</option>
+                            <option value="45">45 minutes (Deep Focus)</option>
+                            <option value="60">1 hour (Extended)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="start-focus-session">Start Session</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Plant Tree Modal -->
+    <div class="modal fade" id="plantTreeModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Plant a Goal Tree</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">What goal do you want to achieve?</label>
+                        <input type="text" class="form-control" id="tree-goal-input" placeholder="e.g., Complete project proposal">
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Your tree will grow every time you complete a focus session!
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-success" id="plant-tree-btn">
+                        <i class="fas fa-seedling me-1"></i>Plant Tree
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Room Modal -->
+    <div class="modal fade" id="createRoomModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create Team Room</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Room Name</label>
+                        <input type="text" class="form-control" id="room-name-input" placeholder="e.g., Development Team">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="room-description-input" rows="3" placeholder="Describe the purpose of this room..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="create-room-btn">
+                        <i class="fas fa-plus me-1"></i>Create Room
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Goal Modal -->
+    <div class="modal fade" id="addGoalModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Team Goal</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Goal Title</label>
+                        <input type="text" class="form-control" id="goal-title-input" placeholder="e.g., Complete Sprint Tasks">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="goal-description-input" rows="3" placeholder="Describe the goal..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="add-goal-btn">
+                        <i class="fas fa-target me-1"></i>Add Goal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Focus Overlay for Deep Focus Mode -->
+    <div class="focus-overlay" id="focus-overlay">
+        <div class="focus-content">
+            <div class="focus-animation"></div>
+            <h3>Deep Focus Mode</h3>
+            <p>Stay focused. Your virtual world is growing...</p>
+            <div class="focus-stats">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <h4 id="focus-overlay-time">25:00</h4>
+                        <small>Time Remaining</small>
+                    </div>
+                    <div class="col-6">
+                        <h4 id="focus-overlay-task">Working...</h4>
+                        <small>Current Task</small>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-outline-light mt-3" id="exit-focus-mode">
+                Exit Focus Mode
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
